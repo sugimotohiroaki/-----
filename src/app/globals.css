@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* KAUKAB Deep Navy/Purple Background */
+  --background: #0A071A;
+  --foreground: #F8FAFC; /* Slate-50 / slightly blueish white */
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+}
+
+.glass-panel {
+  /* Premium Glassmorphism */
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.input-glow:focus {
+  /* Pink/Purple tinted glow instead of pure white */
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.15); /* pink-500 tint */
+  border-color: rgba(236, 72, 153, 0.3);
 }
