@@ -382,6 +382,7 @@ function HomeContent() {
               メール内の「枠を確定する」ボタンを押した時点で<br className="md:hidden"/>100名の枠が本確定となりますのでご注意ください。
             </p>
             <p className="text-[11px] text-white/40 leading-relaxed font-light">
+              ※システムの正式な公開日は決まり次第、登録いただいたメールアドレス宛へお知らせいたします。<br/>
               ※お支払いや本登録は後日ご案内するメール内で行います。<br/>
               現在の登録で課金されることは一切ありませんのでご安心ください。
             </p>
