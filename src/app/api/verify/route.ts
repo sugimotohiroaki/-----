@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: '無効または期限切れの認証リンクです。' }, { status: 400 });
     }
 
-    const { email, nickname } = payload;
+    const { email, nickname, utm_source, utm_campaign } = payload;
 
     // Check if already registered
     const { data: existingUser } = await supabase
@@ -47,7 +47,13 @@ export async function POST(request: Request) {
       // 認証に成功したこのタイミングで、初めてデータベースに登録（Insert）する
       const { error: insertError } = await supabase
         .from('registrations')
-        .insert([{ email, nickname, is_verified: true }]);
+        .insert([{ 
+          email, 
+          nickname, 
+          is_verified: true,
+          utm_source: utm_source || null,
+          utm_campaign: utm_campaign || null
+        }]);
         
       if (insertError) {
         console.error('Insert Error:', insertError);
@@ -57,7 +63,12 @@ export async function POST(request: Request) {
       // 古い仕様で登録された未認証ユーザーがいた場合の救済処置
       await supabase
         .from('registrations')
-        .update({ is_verified: true, nickname })
+        .update({ 
+          is_verified: true, 
+          nickname,
+          utm_source: utm_source || null,
+          utm_campaign: utm_campaign || null
+        })
         .eq('email', email);
     }
 

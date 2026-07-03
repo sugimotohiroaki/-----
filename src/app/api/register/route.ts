@@ -8,8 +8,8 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-function createToken(email: string, nickname: string) {
-  const payload = JSON.stringify({ email, nickname });
+function createToken(email: string, nickname: string, utm_source?: string | null, utm_campaign?: string | null) {
+  const payload = JSON.stringify({ email, nickname, utm_source, utm_campaign });
   const data = Buffer.from(payload).toString('base64url');
   const hmac = crypto.createHmac('sha256', supabaseServiceKey).update(data).digest('base64url');
   return `${data}.${hmac}`;
@@ -17,7 +17,7 @@ function createToken(email: string, nickname: string) {
 
 export async function POST(request: Request) {
   try {
-    const { email, nickname } = await request.json();
+    const { email, nickname, utm_source, utm_campaign } = await request.json();
 
     if (!email || !nickname) {
       return NextResponse.json({ error: 'メールアドレスとニックネームは必須です。' }, { status: 400 });
@@ -35,8 +35,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'このメールアドレスは既に登録されています。' }, { status: 400 });
     }
 
-    // 2. データベースには保存せず、メールアドレスとニックネームを含むトークンを生成
-    const token = createToken(email, nickname);
+    // 2. データベースには保存せず、メールアドレス等の情報を含むトークンを生成
+    const token = createToken(email, nickname, utm_source, utm_campaign);
 
     // 2. Send Email via nodemailer
     const transporter = nodemailer.createTransport({

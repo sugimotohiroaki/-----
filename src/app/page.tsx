@@ -116,10 +116,18 @@ function HomeContent() {
     setError(null);
 
     try {
+      const utm_source = searchParams.get('utm_source');
+      const utm_campaign = searchParams.get('utm_campaign');
+
       const response = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, nickname }),
+        body: JSON.stringify({ 
+          email, 
+          nickname,
+          utm_source: utm_source || null,
+          utm_campaign: utm_campaign || null
+        }),
       });
 
       const data = await response.json();
